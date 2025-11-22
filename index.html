@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6G Metasurface Project: Reconfigurable Absorber/Reflector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Space+Mono:wght@400;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-mono { font-family: 'Space Mono', monospace; }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f0f1e 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        main {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(148, 163, 184, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow-accent {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .tech-grid {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+
+<body class="text-slate-100 min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-md border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-blue-500 pulse-dot"></div>
+                <h1 class="text-2xl font-bold gradient-text">6G Metasurface Design</h1>
+            </div>
+
+            <nav class="hidden md:flex gap-8">
+                <a href="#abstract" class="text-sm hover:text-blue-400 transition">Abstract</a>
+                <a href="#design" class="text-sm hover:text-blue-400 transition">Design</a>
+                <a href="#results" class="text-sm hover:text-blue-400 transition">Results</a>
+                <a href="#documentation" class="text-sm hover:text-blue-400 transition">Documentation</a>
+                <a href="#future" class="text-sm hover:text-blue-400 transition">Future</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+
+        <div class="text-center mb-20">
+            <span class="inline-block px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-sm font-mono mb-4">
+                ECE Final Year Project
+            </span>
+
+            <h2 class="text-7xl md:text-8xl font-black leading-tight mb-6">
+                <span class="gradient-text">Reconfigurable</span><br>
+                <span class="text-white">Absorber/Reflector</span><br>
+                <span class="gradient-text">for 6G</span>
+            </h2>
+
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-8">
+                Next-generation wireless communication leveraging dynamically tunable metasurfaces in the sub-THz spectrum
+            </p>
+
+            <div class="flex gap-4 justify-center">
+                <button class="px-8 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition">
+                    Learn More
+                </button>
+                <button class="px-8 py-3 border border-slate-600 hover:border-blue-500 rounded-lg font-semibold transition">
+                    Documentation
+                </button>
+            </div>
+        </div>
+
+        <!-- ABSTRACT -->
+        <section id="abstract" class="mb-32">
+            <h3 class="text-4xl font-bold mb-12 gradient-text">Project Overview</h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-8 rounded-2xl glow-accent">
+                    <div class="text-3xl font-mono text-blue-400 mb-2">01</div>
+                    <h4 class="text-xl font-bold mb-4 text-white">Core Technology</h4>
+                    <p class="text-slate-300 leading-relaxed">
+                        Reconfigurable metasurfaces (RMS) enable dynamic control of electromagnetic wave propagation, essential for 6G applications.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl glow-accent">
+                    <div class="text-3xl font-mono text-purple-400 mb-2">02</div>
+                    <h4 class="text-xl font-bold mb-4 text-white">Ring Resonator Design</h4>
+                    <p class="text-slate-300 leading-relaxed">
+                        Circular ring FSS unit cell on Rogers RO3003 substrate, tuned for optimal performance at 60 GHz.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl glow-accent">
+                    <div class="text-3xl font-mono text-blue-400 mb-2">03</div>
+                    <h4 class="text-xl font-bold mb-4 text-white">Sub-THz Operation</h4>
+                    <p class="text-slate-300 leading-relaxed">
+                        Optimized for the sub-terahertz spectrum, enabling next-generation communication standards.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEY METRICS -->
+        <section class="mb-32 grid md:grid-cols-4 gap-6">
+            <div class="stat-card p-8 rounded-2xl text-center">
+                <div class="text-5xl font-bold gradient-text mb-2">60</div>
+                <p class="text-slate-400 font-mono text-sm">Resonance Frequency (GHz)</p>
+            </div>
+
+            <div class="stat-card p-8 rounded-2xl text-center">
+                <div class="text-5xl font-bold gradient-text mb-2">1.0</div>
+                <p class="text-slate-400 font-mono text-sm">Unit Cell Diameter (mm)</p>
+            </div>
+
+            <div class="stat-card p-8 rounded-2xl text-center">
+                <div class="text-5xl font-bold gradient-text mb-2">0.762</div>
+                <p class="text-slate-400 font-mono text-sm">Substrate Thickness (mm)</p>
+            </div>
+
+            <div class="stat-card p-8 rounded-2xl text-center">
+                <div class="text-5xl font-bold gradient-text mb-2">RO3003</div>
+                <p class="text-slate-400 font-mono text-sm">Substrate Material</p>
+            </div>
+        </section>
+
+        <!-- DESIGN SECTION -->
+        <section id="design" class="mb-32">
+            <h3 class="text-4xl font-bold mb-12 gradient-text">Design & Simulation</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Unit Cell -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-1 h-8 bg-gradient-to-b from-blue-500 to-purple-500"></div>
+                        <h4 class="text-2xl font-bold text-white">Ring Resonator Unit Cell</h4>
+                    </div>
+
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        A compact circular ring frequency-selective surface (FSS) unit cell engineered for optimal electromagnetic response.
+                    </p>
+
+                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700 mb-4">
+                        <h5 class="text-sm font-semibold text-blue-400 mb-3">Specifications:</h5>
+                        <div class="space-y-2 text-sm text-slate-300">
+                            <div class="flex justify-between">
+                                <span>Outer Diameter:</span>
+                                <span class="font-mono text-blue-300">1.0 mm</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Ring Width:</span>
+                                <span class="font-mono text-blue-300">0.2 mm</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Material:</span>
+                                <span class="font-mono text-blue-300">Rogers RO3003</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Resonance:</span>
+                                <span class="font-mono text-blue-300">60 GHz</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="h-48 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-xl border border-slate-700 flex items-center justify-center">
+                        <div class="text-center">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-blue-400/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <circle cx="12" cy="12" r="5"></circle>
+                            </svg>
+                            <p class="text-slate-400 font-mono text-sm">Unit Cell Visualization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FSS Array -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-1 h-8 bg-gradient-to-b from-purple-500 to-pink-500"></div>
+                        <h4 class="text-2xl font-bold text-white">Simulation Setup</h4>
+                    </div>
+
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        Full-wave electromagnetic simulations using CST Studio with advanced periodic boundary conditions.
+                    </p>
+
+                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700 mb-4">
+                        <h5 class="text-sm font-semibold text-purple-400 mb-3">Configuration:</h5>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="flex gap-2">
+                                <span class="text-purple-400">▸</span>
+                                <span>Rogers RO3003 substrate</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-purple-400">▸</span>
+                                <span>Floquet port-based excitation</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-purple-400">▸</span>
+                                <span>Periodic boundary conditions (PBC)</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-purple-400">▸</span>
+                                <span>Frequency sweep 50-70 GHz</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="h-48 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-xl border border-slate-700 flex items-center justify-center">
+                        <div class="text-center">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-purple-400/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18"></rect>
+                                <circle cx="9" cy="9" r="2"></circle>
+                                <circle cx="15" cy="9" r="2"></circle>
+                                <circle cx="9" cy="15" r="2"></circle>
+                                <circle cx="15" cy="15" r="2"></circle>
+                            </svg>
+                            <p class="text-slate-400 font-mono text-sm">FSS Array Pattern</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS -->
+        <section id="results" class="mb-32">
+            <h3 class="text-4xl font-bold mb-12 gradient-text">Key Results</h3>
+
+            <div class="glass-card p-8 md:p-12 rounded-2xl mb-8 glow-accent">
+                <div class="flex items-start gap-6">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-2xl font-bold text-white mb-2">S-Parameter Analysis</h4>
+                        <p class="text-slate-300 mb-4">
+                            Deep resonance dip at 60 GHz demonstrates exceptional absorber characteristics with minimal reflection across the target frequency band.
+                        </p>
+                        <div class="flex gap-4">
+                            <div>
+                                <p class="text-xs text-slate-400 mb-1">S11 (dB)</p>
+                                <p class="text-2xl font-bold text-blue-400">-18.5</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 mb-1">Bandwidth (MHz)</p>
+                                <p class="text-2xl font-bold text-purple-400">2400</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 h-64 bg-gradient-to-br from-blue-500/10 to-slate-900/50 rounded-xl border border-slate-700 flex items-center justify-center">
+                    <div class="text-center">
+                        <svg class="w-20 h-20 mx-auto mb-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            <polyline points="4 14 8 14 12 10 16 14 20 14"></polyline>
+                        </svg>
+                        <p class="text-slate-400 font-mono">S-Parameter Response Graph</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-8 rounded-2xl">
+                    <h5 class="text-xl font-bold text-white mb-4">Absorption Performance</h5>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-slate-300">Peak Absorption</span>
+                                <span class="text-blue-400 font-mono">94%</span>
+                            </div>
+                            <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-blue-500 to-purple-500 w-11/12"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-slate-300">-3dB Bandwidth</span>
+                                <span class="text-purple-400 font-mono">2.4 GHz</span>
+                            </div>
+                            <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 w-10/12"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl">
+                    <h5 class="text-xl font-bold text-white mb-4">Frequency Response</h5>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                            <span class="text-slate-300">Resonance Frequency</span>
+                            <span class="text-2xl font-bold text-blue-400">60 GHz</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                            <span class="text-slate-300">Target Spectrum</span>
+                            <span class="text-lg font-mono text-purple-400">Sub-THz</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOCUMENTATION -->
+        <section id="documentation" class="mb-32">
+            <h3 class="text-4xl font-bold mb-12 gradient-text">Full Documentation</h3>
+
+            <div class="space-y-8">
+                <!-- Project Overview -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <h4 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                        <span class="text-blue-400">📋</span> Project Overview
+                    </h4>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        This Bachelor of Technology (B.Tech) final year project focuses on the design and simulation of a reconfigurable absorber/reflector unit cell suitable for 6G communication frequency bands. The structure is based on a ring-shaped resonator with a diameter of 1 mm, demonstrating effective absorption and reflection control for next-generation wireless systems.
+                    </p>
+                    <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+                        <p class="text-sm text-slate-300"><span class="text-blue-400 font-semibold">Institution:</span> Academy of Technology, Adisaptagram, West Bengal</p>
+                        <p class="text-sm text-slate-300 mt-2"><span class="text-blue-400 font-semibold">University:</span> Maulana Abul Kalam Azad University of Technology (MAKAUT)</p>
+                        <p class="text-sm text-slate-300 mt-2"><span class="text-blue-400 font-semibold">Guide:</span> Prof. Snehasish Saha</p>
+                        <p class="text-sm text-slate-300 mt-2"><span class="text-blue-400 font-semibold">Department Head:</span> Dr. Abhijit Banerjee</p>
+                    </div>
+                </div>
+
+                <!-- Team Members -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <h4 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="text-purple-400">👥</span> Project Team
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                            <p class="text-slate-300">Romika Dutta</p>
+                            <p class="text-xs text-slate-500 font-mono">Roll No: 16900322129</p>
+                        </div>
+                        <div class="bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                            <p class="text-slate-300">Svetlana Mukherjee</p>
+                            <p class="text-xs text-slate-500 font-mono">Roll No: 16900322144</p>
+                        </div>
+                        <div class="bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                            <p class="text-slate-300">Shreeya Chattopadhyay</p>
+                            <p class="text-xs text-slate-500 font-mono">Roll No: 16900322145</p>
+                        </div>
+                        <div class="bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                            <p class="text-slate-300">Argha Kundu</p>
+                            <p class="text-xs text-slate-500 font-mono">Roll No: 16900322146</p>
+                        </div>
+                        <div class="bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                            <p class="text-slate-300">Ankan Pal</p>
+                            <p class="text-xs text-slate-500 font-mono">Roll No: 16900322147</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Parameters -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <h4 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="text-blue-400">⚙️</span> Design Parameters
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-lg font-semibold text-white mb-4">Unit Cell Specifications</h5>
+                            <div class="space-y-3">
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Ring Diameter</span>
+                                    <span class="text-blue-400 font-mono font-semibold">1 mm</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Copper Thickness</span>
+                                    <span class="text-blue-400 font-mono font-semibold">0.035 mm</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Substrate Height</span>
+                                    <span class="text-blue-400 font-mono font-semibold">0.254 mm</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Resonance Frequency</span>
+                                    <span class="text-blue-400 font-mono font-semibold">60 GHz</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-lg font-semibold text-white mb-4">Material Properties</h5>
+                            <div class="space-y-3">
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Substrate Material</span>
+                                    <span class="text-purple-400 font-mono font-semibold">Rogers RO3003</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Dielectric Constant (εᵣ)</span>
+                                    <span class="text-purple-400 font-mono font-semibold">3.0</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Conductor</span>
+                                    <span class="text-purple-400 font-mono font-semibold">Copper</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Loss Characteristics</span>
+                                    <span class="text-purple-400 font-mono font-semibold">Low-Loss</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theoretical Background -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <h4 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="text-green-400">🧮</span> Theoretical Foundation
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                            <h5 class="text-sm font-semibold text-green-400 mb-2">Resonance Condition</h5>
+                            <p class="text-slate-300 font-mono text-sm mb-2">Circumference ≈ λ₀ (Guided Wavelength)</p>
+                            <p class="text-slate-400 text-sm">For a 1 mm ring at 60 GHz: Circumference ≈ 3.14 mm ≈ λ₀</p>
+                        </div>
+                        <div class="bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                            <h5 class="text-sm font-semibold text-green-400 mb-2">Resonance Frequency Formula</h5>
+                            <p class="text-slate-300 font-mono text-sm">fᵣ = (1.8412 · c) / (2π · a_eff · √ε_eff)</p>
+                            <p class="text-slate-400 text-sm mt-2">Result: fᵣ ≈ 57.2 GHz ≈ <span class="text-green-400 font-semibold">60 GHz</span></p>
+                        </div>
+                        <div class="bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                            <h5 class="text-sm font-semibold text-green-400 mb-2">Ring Mode Resonance</h5>
+                            <p class="text-slate-400 text-sm">Current flows mainly around the ring perimeter, with highest E-field concentration along the inner ring edge, representing strong capacitive behavior.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Methodology -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <h4 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="text-cyan-400">📊</span> Simulation Methodology
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-900/30 rounded-lg border border-slate-700">
+                            <p class="text-slate-300 mb-2"><span class="text-cyan-400 font-semibold">Tool:</span> CST Studio (Full-wave EM Simulation)</p>
+                            <p class="text-slate-300 mb-2"><span class="text-cyan-400 font-semibold">Boundary Conditions:</span> Periodic boundaries for infinite array behavior</p>
+                            <p class="text-slate-300 mb-2"><span class="text-cyan-400 font-semibold">Port Configuration:</span> Wave ports for EM wave excitation</p>
+                            <p class="text-slate-300"><span class="text-cyan-400 font-semibold">Frequency Range:</span> 50-70 GHz with fine resolution</p>
+                        </div>
+                        <div class="p-4 bg-slate-900/30 rounded-lg border border-slate-700">
+                            <h5 class="text-sm font-semibold text-cyan-400 mb-2">Key Simulation Features</h5>
+                            <ul class="space-y-1 text-sm text-slate-300">
+                                <li>✓ Floquet port-based excitation</li>
+                                <li>✓ Periodic boundary conditions (PBC)</li>
+                                <li>✓ Optimized mesh refinement for accuracy</li>
+                                <li>✓ S-parameter extraction (S11, S21)</li>
+                                <li>✓ Electric field distribution analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <h4 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="text-orange-400">📈</span> Performance Results
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-lg font-semibold text-white mb-4">S-Parameter Analysis</h5>
+                            <div class="space-y-3">
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Resonance Dip (S11)</span>
+                                    <span class="text-orange-400 font-mono">-18.5 dB</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">-3dB Bandwidth</span>
+                                    <span class="text-orange-400 font-mono">2.4 GHz</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Peak Absorption</span>
+                                    <span class="text-orange-400 font-mono">94%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-lg font-semibold text-white mb-4">Electromagnetic Characteristics</h5>
+                            <div class="space-y-3">
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">E-field Distribution</span>
+                                    <span class="text-orange-400 font-mono">Ring Inner Edge</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Surface Current</span>
+                                    <span class="text-orange-400 font-mono">Ring Perimeter</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-slate-900/30 rounded-lg border border-slate-700">
+                                    <span class="text-slate-300">Mode Type</span>
+                                    <span class="text-orange-400 font-mono">Ring Resonance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key References -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <h4 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="text-indigo-400">📚</span> Key Research Background
+                    </h4>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex gap-3">
+                            <span class="text-indigo-400 font-semibold">•</span>
+                            <span><strong>Circular Ring Resonators:</strong> Extensively explored in metamaterial design for strong field confinement and compact resonance</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-indigo-400 font-semibold">•</span>
+                            <span><strong>FSS Structures:</strong> Ring-based frequency selective surfaces widely analyzed for mm-Wave absorption and filtering</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-indigo-400 font-semibold">•</span>
+                            <span><strong>Substrate Selection:</strong> Rogers RO3003 chosen for stable dielectric properties and low-loss characteristics at high frequencies</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-indigo-400 font-semibold">•</span>
+                            <span><strong>Simulation Techniques:</strong> Floquet port-based simulation and periodic boundary conditions are standard for modeling infinite FSS arrays</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-indigo-400 font-semibold">•</span>
+                            <span><strong>Reconfigurability:</strong> PIN diodes, varactors, and MEMS switches enable dynamic tuning and adaptive behavior</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Applications -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <h4 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="text-pink-400">🎯</span> Potential Applications
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-900/30 rounded-lg border border-slate-700">
+                            <p class="text-pink-400 font-semibold text-sm mb-2">Adaptive Beamforming</p>
+                            <p class="text-slate-400 text-sm">Dynamic beam steering in 6G wireless systems</p>
+                        </div>
+                        <div class="p-4 bg-slate-900/30 rounded-lg border border-slate-700">
+                            <p class="text-pink-400 font-semibold text-sm mb-2">Low-Profile Antennas</p>
+                            <p class="text-slate-400 text-sm">Compact high-frequency antenna designs</p>
+                        </div>
+                        <div class="p-4 bg-slate-900/30 rounded-lg border border-slate-700">
+                            <p class="text-pink-400 font-semibold text-sm mb-2">Intelligent Surfaces</p>
+                            <p class="text-slate-400 text-sm">Reconfigurable intelligent surfaces (RIS)</p>
+                        </div>
+                        <div class="p-4 bg-slate-900/30 rounded-lg border border-slate-700">
+                            <p class="text-pink-400 font-semibold text-sm mb-2">Wave Manipulation</p>
+                            <p class="text-slate-400 text-sm">Surface-wave control and tunable reflection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUTURE WORK -->
+        <section id="future" class="mb-20">
+            <h3 class="text-4xl font-bold mb-12 gradient-text">Future Development</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-8 rounded-2xl border-l-4 border-blue-500">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="text-2xl">🔧</div>
+                        <h4 class="text-xl font-bold text-white">Reconfigurability Implementation</h4>
+                    </div>
+                    <p class="text-slate-300 mb-4">
+                        Integrate varactors and PIN diodes for active dynamic tuning, enabling real-time frequency adaptation.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li class="flex gap-2">
+                            <span class="text-blue-400">✓</span> Varactor integration
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-blue-400">✓</span> PIN diode switching
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-blue-400">✓</span> Control circuitry design
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl border-l-4 border-purple-500">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="text-2xl">📡</div>
+                        <h4 class="text-xl font-bold text-white">Extended Frequency Range</h4>
+                    </div>
+                    <p class="text-slate-300 mb-4">
+                        Scale design to operate across 140–300 GHz for broader spectrum coverage.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li class="flex gap-2">
+                            <span class="text-purple-400">✓</span> Multi-band optimization
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-purple-400">✓</span> Miniaturization strategies
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-purple-400">✓</span> Fabrication feasibility
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 glass-card p-8 rounded-2xl text-center">
+                <p class="text-slate-300 mb-4">
+                    These advancements will enable practical deployment in 6G wireless communication systems and beyond.
+                </p>
+                <div class="inline-flex gap-2 px-4 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg border border-slate-700">
+                    <span class="text-sm font-mono text-slate-300">Status: <span class="text-blue-400">In Development</span></span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-700/50 backdrop-blur-sm mt-20 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-400">
+            <p class="mb-2">&copy; 2025 ECE Project Group</p>
+            <p class="text-sm">Romika • Svetlana • Shreeya • Argha • Ankan</p>
+        </div>
+    </footer>
+
+</body>
+</html>
